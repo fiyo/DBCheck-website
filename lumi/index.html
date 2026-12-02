@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浣熊补光灯 · Raccoon Light — 手机屏幕补光与自拍工具</title>
+<meta name="description" content="浣熊补光灯提供多区独立控光、精确色温、环境光自动适配、人像美颜滤镜与全隐藏盲拍。无广告、无账号、不收集任何数据。">
+<link rel="icon" href="/lumi/app_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--p:#6d4bd8;--p2:#9b7bff;--ink:#1b1b1f;--muted:#666;--line:#eceaf5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Microsoft YaHei",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{padding:18px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px}
+.brand img{width:38px;height:38px;border-radius:10px}
+.back{color:#666;text-decoration:none;font-size:14px}
+.back:hover{color:var(--p)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:64px 0 56px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:32px;padding:40px 0 32px}}
+.eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:#f1ecff;color:var(--p);font-size:12px;font-weight:700;margin-bottom:18px}
+h1{font-family:"Space Grotesk","Microsoft YaHei",sans-serif;font-size:clamp(34px,5vw,50px);line-height:1.2;letter-spacing:-.5px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--p),var(--p2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);line-height:1.9;margin-top:20px;font-size:16px}
+.price{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:13px;color:#555;background:#faf9ff;border:1px solid var(--line);padding:8px 14px;border-radius:8px}
+.price b{color:var(--p)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:11px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;box-shadow:0 8px 22px rgba(109,75,216,.28)}
+.btn-ghost{border:1px solid var(--line);color:#444;background:#fff}
+.phone{display:flex;justify-content:center}
+.phone img{width:min(100%,320px);border-radius:28px;box-shadow:0 24px 60px rgba(40,20,80,.18)}
+.band{background:#faf9ff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:40px 0}
+.band .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.stat{text-align:center}
+.stat .n{font-family:"Space Grotesk",sans-serif;font-size:30px;font-weight:700;color:var(--p)}
+.stat .t{color:var(--muted);font-size:13px;margin-top:6px}
+section{padding:64px 0}
+section h2{font-family:"Space Grotesk","Microsoft YaHei",sans-serif;font-size:30px;text-align:center;margin-bottom:12px}
+section .sub{text-align:center;color:var(--muted);margin-bottom:36px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.feat{border:1px solid var(--line);border-radius:16px;padding:24px;background:#fff}
+.feat i{font-size:22px;color:var(--p)}
+.feat h3{font-size:17px;margin:14px 0 8px}
+.feat p{color:var(--muted);font-size:14px;line-height:1.8}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:start}
+.shots img{width:100%;border-radius:16px;border:1px solid var(--line)}
+.privacy{background:#faf9ff;border-radius:18px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:700px){.privacy{grid-template-columns:1fr}}
+.privacy h3{font-size:20px;margin-bottom:12px}
+.privacy ul{list-style:none;line-height:2;color:var(--muted);font-size:14px}
+.privacy li:before{content:"✓";color:var(--p);font-weight:700;margin-right:9px}
+.privacy .links{margin-top:16px;display:flex;gap:16px;flex-wrap:wrap}
+.privacy .links a{color:var(--p);font-size:14px;text-decoration:none;font-weight:600}
+footer{border-top:1px solid var(--line);padding:28px 0;color:#999;font-size:13px;text-align:center;line-height:1.9}
+footer a{color:#666}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><img src="/lumi/app_icon.png" alt=""><span>浣熊补光灯</span></div>
+  <a class="back" href="/"><i class="fas fa-arrow-left"></i> 返回产品列表</a>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow"><i class="fas fa-paw"></i> RaccoonX 旗下 · 手机工具</span>
+      <h1>把手机变成 <em>专业补光灯</em><br>和自拍助手</h1>
+      <p class="lead">多区独立控光、精确色温、环境光自动适配、实时人像美颜，以及全隐藏盲拍。一次付费下载，全部功能开放。</p>
+      <div class="price"><i class="fas fa-tag"></i> Google Play 付费下载 <b>$0.99</b> · 无订阅 · 无广告</div>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://play.google.com/store/search?q=%E6%B5%84%E7%86%8A%E8%A1%A5%E5%85%89%E7%81%AF&c=apps"><i class="fab fa-google-play"></i> Google Play 下载</a>
+        <a class="btn btn-ghost" href="#features"><i class="fas fa-list"></i> 查看功能</a>
+      </div>
+    </div>
+    <div class="phone"><img src="/lumi/shot1.png" alt="浣熊补光灯界面截图"></div>
+  </div>
+
+  <div class="band"><div class="wrap grid">
+    <div class="stat"><div class="n">12</div><div class="t">快捷色卡</div></div>
+    <div class="stat"><div class="n">2700–7500K</div><div class="t">精确色温</div></div>
+    <div class="stat"><div class="n">4</div><div class="t">独立控光分区</div></div>
+    <div class="stat"><div class="n">8</div><div class="t">人像滤镜</div></div>
+    <div class="stat"><div class="n">0</div><div class="t">收集的数据</div></div>
+  </div></div>
+
+  <section id="features">
+    <h2>核心能力</h2>
+    <p class="sub">为自拍、直播、视频通话和暗光拍摄设计</p>
+    <div class="feats">
+      <div class="feat"><i class="fas fa-lightbulb"></i><h3>多区独立控光</h3><p>单区全屏补光，或左右 / 上下 / 四区分别调色；12 色快捷卡、圆点色轮与自由调色。</p></div>
+      <div class="feat"><i class="fas fa-sun"></i><h3>环境光自动适配</h3><p>2700K–7500K 色温与亮度微调，读取环境光传感器自动给出自然补光建议。</p></div>
+      <div class="feat"><i class="fas fa-face-smile"></i><h3>实时人像美颜</h3><p>磨皮、去皱、美白只作用于皮肤，五官边缘保留；8 款滤镜实时预览，所见即所得。</p></div>
+      <div class="feat"><i class="fas fa-camera"></i><h3>悬浮取景框</h3><p>默认居中、可拖拽、可缩放、一键回中；支持原比例 / 1:1 / 3:4 / 9:16。</p></div>
+      <div class="feat"><i class="fas fa-eye-slash"></i><h3>全隐藏盲拍</h3><p>一键隐藏全部界面，音量键或耳机媒体键作快门，最近照片即时回看。</p></div>
+      <div class="feat"><i class="fas fa-clock"></i><h3>多种拍摄模式</h3><p>单拍、3 秒 / 5 秒定时拍、连拍 ×3，满足单人自拍与合影场景。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>界面一览</h2>
+    <p class="sub">中英文双语，跟随系统语言自动切换</p>
+    <div class="shots">
+      <img src="/lumi/shot1.png" alt="补光与控光界面">
+      <img src="/lumi/shot2.png" alt="滤镜与美颜界面">
+    </div>
+  </section>
+
+  <section>
+    <div class="privacy">
+      <div>
+        <h3>隐私优先</h3>
+        <ul>
+          <li>无账号、无登录、无云同步</li>
+          <li>不收集任何个人信息，不上传数据</li>
+          <li>照片与偏好设置只保存在本机</li>
+          <li>无广告 SDK、无分析 SDK</li>
+          <li>相机仅用于取景拍照，相册仅用于保存查看</li>
+        </ul>
+        <div class="links">
+          <a href="/privacy_lumi.html">隐私政策（中文）</a>
+          <a href="/privacy_lumi_en.html">Privacy Policy (EN)</a>
+          <a href="/terms_lumi.html">用户协议</a>
+          <a href="/terms_lumi_en.html">Terms (EN)</a>
+        </div>
+      </div>
+      <div>
+        <h3>关于开发者</h3>
+        <ul>
+          <li>个人开发者：Jack Ge</li>
+          <li>RaccoonX 开源数据库巡检工具作者</li>
+          <li>联系：sdfiyon@gmail.com</li>
+          <li>GitHub：github.com/fiyo/DBCheck</li>
+        </ul>
+        <div class="links"><a href="/raccoonx/">了解 RaccoonX 数据库巡检 →</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  © 2026 RaccoonX · 浣熊补光灯 · Jack Ge<br>
+  <a href="/">产品列表</a> · <a href="/raccoonx/">RaccoonX 数据库巡检</a>
+</div></footer>
+</body>
+</html>
