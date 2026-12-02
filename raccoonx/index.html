@@ -129,6 +129,8 @@
     .nav-links a.active{color:var(--primary);background:rgba(240,81,30,.12)}
     .nav-links a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--red),var(--primary))}
     .nav-actions{display:flex;gap:10px;align-items:center}
+    .btn-home{display:inline-flex;align-items:center;gap:7px;font-size:.88rem;font-weight:600;color:var(--text-2);padding:8px 11px;border-radius:10px;transition:color .2s,background .2s;white-space:nowrap}
+    .btn-home:hover{color:var(--primary);background:rgba(240,81,30,.10)}
     .menu-toggle{display:none;font-size:1.3rem;color:var(--text);background:none;border:none;cursor:pointer}
 
     /* ---------- 按钮 ---------- */
@@ -501,6 +503,7 @@
       .nav-links{display:none;position:absolute;top:64px;left:12px;right:12px;flex-direction:column;background:var(--surface);padding:14px;border-radius:16px;box-shadow:var(--shadow-lg);border:1px solid var(--border)}
       .nav-links.open{display:flex}
       .menu-toggle{display:block}
+      .btn-home{display:none}
       .bento,.steps,.qs-grid,.moat-grid,.tb-side{grid-template-columns:1fr}
       .sp-cloud{min-height:0;padding:18px 8px}
       .sp-name{margin:4px 6px}
@@ -531,7 +534,7 @@
 <!-- ================= NAV ================= -->
 <header class="nav" id="nav">
 <div class="nav-inner">
-<a class="brand" href="#top"><img alt="RaccoonX" src="/dbcheck_logo_icon.png"/><span>RaccoonX</span></a>
+<a class="brand" href="/"><img alt="RaccoonX" src="/dbcheck_logo_icon.png"/><span>RaccoonX</span></a>
 <nav class="nav-links" id="navLinks">
 <a href="#features">核心功能</a>
 <a href="#showcase">产品亮点</a>
@@ -544,6 +547,7 @@
 <a href="#sponsor">支持开发</a>
 </nav>
 <div class="nav-actions">
+<a class="btn-home" href="/"><i class="fas fa-arrow-left"></i> 返回首页</a>
 <a class="btn btn-ghost" href="https://github.com/fiyo/DBCheck" target="_blank"><i class="fab fa-github"></i> GitHub</a>
 <button aria-label="菜单" class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
 </div>
