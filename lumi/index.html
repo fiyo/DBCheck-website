@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>浣熊补光灯 · Raccoon Light — 手机屏幕补光与自拍工具</title>
-<meta name="description" content="浣熊补光灯提供多区独立控光、精确色温、环境光自动适配、人像美颜滤镜与全隐藏盲拍。无广告、无账号、不收集任何数据。">
+<meta name="description" content="浣熊补光灯提供多区独立控光、精确色温、环境光自动适配、人像美颜滤镜与全隐藏盲拍。官网免费下载 Android APK，无广告、无账号、不收集个人信息。">
 <link rel="icon" href="/lumi/app_icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -56,6 +56,13 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--p),var(--p2));-we
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;box-shadow:0 8px 22px rgba(109,75,216,.28)}
 .btn-ghost{border:1px solid var(--line);color:#444;background:#fff}
+.download-box{border:1px solid var(--line);border-radius:18px;padding:26px;background:#fff;box-shadow:0 18px 46px -32px rgba(109,75,216,.42)}
+.download-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.download-card{min-width:190px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--soft);text-align:left}
+.download-card b{display:block;font-size:15px;margin-bottom:6px}
+.download-card span{display:block;color:var(--muted);font-size:12px;line-height:1.7}
+.download-card a{display:inline-block;margin-top:10px;color:var(--p);font-size:13px;font-weight:700}
+.download-note{text-align:center;color:var(--muted);font-size:13px;line-height:1.8;margin-top:18px}
 .phone{display:flex;justify-content:center}
 .phone img{width:min(100%,320px);border-radius:28px;box-shadow:0 24px 60px rgba(40,20,80,.18)}
 .band{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:40px 0}
@@ -112,11 +119,12 @@ footer a{color:#666}
     <a href="#features">核心能力</a>
     <a href="#modules">软件模块</a>
     <a href="#scenarios">使用场景</a>
+    <a href="#download">下载安装</a>
     <a href="#privacy">隐私与关于</a>
   </nav>
   <div class="nav-actions">
     <a class="nav-home" href="/"><i class="fas fa-arrow-left"></i> 返回首页</a>
-    <a class="btn-nav" href="https://play.google.com/store/search?q=%E6%B5%84%E7%86%8A%E8%A1%A5%E5%85%89%E7%81%AF&c=apps"><i class="fab fa-google-play"></i> 下载应用</a>
+    <a class="btn-nav" href="#download"><i class="fas fa-download"></i> 免费下载</a>
     <button class="menu-toggle" aria-label="菜单" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
   </div>
 </div></header>
@@ -126,10 +134,10 @@ footer a{color:#666}
     <div>
       <span class="eyebrow"><i class="fas fa-paw"></i> RaccoonX 旗下 · 手机工具</span>
       <h1>把手机变成 <em>专业补光灯</em><br>和自拍助手</h1>
-      <p class="lead">多区独立控光、精确色温、环境光自动适配、实时人像美颜，以及全隐藏盲拍。一次付费下载，全部功能开放。</p>
-      <div class="price"><i class="fas fa-tag"></i> Google Play 付费下载 <b>$0.99</b> · 无订阅 · 无广告</div>
+      <p class="lead">多区独立控光、精确色温、环境光自动适配、实时人像美颜，以及全隐藏盲拍。官网下载 APK，安装后全部功能开放。</p>
+      <div class="price"><i class="fas fa-tag"></i> 官网免费下载 <b>Android APK</b> · 无订阅 · 无广告</div>
       <div class="cta">
-        <a class="btn btn-primary" href="https://play.google.com/store/search?q=%E6%B5%84%E7%86%8A%E8%A1%A5%E5%85%89%E7%81%AF&c=apps"><i class="fab fa-google-play"></i> Google Play 下载</a>
+        <a class="btn btn-primary" href="#download"><i class="fas fa-download"></i> 下载 APK</a>
         <a class="btn btn-ghost" href="#features"><i class="fas fa-list"></i> 查看功能</a>
       </div>
     </div>
@@ -191,29 +199,57 @@ footer a{color:#666}
     </div>
   </section>
 
+  <section id="download">
+    <h2>下载安装</h2>
+    <p class="sub">当前版本 0.1.3 (4) · 2026-12-06 更新</p>
+    <div class="download-box">
+      <div class="download-row">
+        <div class="download-card">
+          <b><i class="fas fa-mobile-alt"></i> 推荐：arm64-v8a</b>
+          <span>适用于绝大多数近年 Android 手机<br>约 27 MB</span>
+          <a href="/lumi/downloads/raccoonx-light-0.1.3-arm64-v8a.apk">下载 APK →</a>
+        </div>
+        <div class="download-card">
+          <b><i class="fas fa-mobile"></i> 备用：armeabi-v7a</b>
+          <span>适用于较旧的 32 位 Android 设备<br>约 22 MB</span>
+          <a href="/lumi/downloads/raccoonx-light-0.1.3-armeabi-v7a.apk">下载 APK →</a>
+        </div>
+        <div class="download-card">
+          <b><i class="fas fa-desktop"></i> 其他：x86_64</b>
+          <span>适用于模拟器或少数 x86 设备<br>约 30 MB</span>
+          <a href="/lumi/downloads/raccoonx-light-0.1.3-x86_64.apk">下载 APK →</a>
+        </div>
+      </div>
+      <p class="download-note">
+        包名 <code>com.raccoonx</code>。应用内「更多 → 检查更新」只读取官网版本文件，不上传个人信息。<br>
+        安装时如提示风险，请核对包名与版本；旧版请直接覆盖安装，签名与小米商店版一致。
+      </p>
+    </div>
+  </section>
+
   <section id="privacy">
     <div class="privacy">
       <div>
         <h3>隐私优先</h3>
         <ul>
           <li>无账号、无登录、无云同步</li>
-          <li>不收集任何个人信息，不上传数据</li>
+          <li>不收集个人信息，不上传照片或设置</li>
           <li>照片与偏好设置只保存在本机</li>
           <li>无广告 SDK、无分析 SDK</li>
+          <li>手动检查更新只读取官网版本文件</li>
           <li>相机仅用于取景拍照，相册仅用于保存查看</li>
         </ul>
         <div class="links">
-          <a href="/privacy_lumi.html">隐私政策（中文）</a>
+          <a href="/privacy_lumi_cn.html">隐私政策（国内版）</a>
+          <a href="/terms_lumi_cn.html">用户协议（国内版）</a>
           <a href="/privacy_lumi_en.html">Privacy Policy (EN)</a>
-          <a href="/terms_lumi.html">用户协议</a>
-          <a href="/terms_lumi_en.html">Terms (EN)</a>
         </div>
       </div>
       <div>
         <h3>关于开发者</h3>
         <ul>
-          <li>个人开发者：Jack Ge</li>
-          <li>RaccoonX 开源数据库巡检工具作者</li>
+          <li>运营主体：山东葛氏健康产业有限公司</li>
+          <li>联系人：Jack Ge</li>
           <li>联系：sdfiyon@gmail.com</li>
           <li>GitHub：github.com/fiyo/DBCheck</li>
         </ul>
@@ -224,7 +260,7 @@ footer a{color:#666}
 </main>
 
 <footer><div class="wrap">
-  © 2026 RaccoonX · 浣熊补光灯 · Jack Ge<br>
+  © 2026 RaccoonX · 浣熊补光灯 · 山东葛氏健康产业有限公司<br>
   <a href="/">产品列表</a> · <a href="/raccoonx/">RaccoonX 数据库巡检</a>
 </div></footer>
 
