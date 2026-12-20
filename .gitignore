@@ -1,2 +1,22 @@
 # CNAME is repo-specific, do not commit
 CNAME
+
+# 大型发行包不进版本库（GitHub 单文件 100 MiB 限制 / Pages 1 GB 上限）。
+# 主站（华为云）单独上传这些目录，GitHub 仅作备用静态站。
+raccoonx/downloads/
+lumi/downloads/
+macdisplay/downloads/
+
+# 常见压缩包格式一律不进版本库（发行包由华为云主站单独上传）。
+# 注意：.sha256 校验文件不是压缩包，需随包一起上传，不受此规则影响。
+*.zip
+*.tar.gz
+*.tgz
+*.gz
+*.tar.bz2
+*.bz2
+*.tar.xz
+*.xz
+*.7z
+*.rar
+*.zst
