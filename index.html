@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+  <title>三万天 · Jack Ge</title>
+  <meta name="description" content="以人生三万天为轴，记录走过的日子与重要的事。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23B88746' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23B88746'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="回到顶部">JACK GE</a>
+    <span class="topbar-note">人生三万天 <i aria-hidden="true">·</i> 30,000 DAYS</span>
+  </header>
+
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <p class="eyebrow" id="hero-title">自 <span id="birth-year">—</span> 年起 · 人生三万天</p>
+
+        <div class="counter">
+          <div class="counter-primary">
+            <span class="counter-num" id="percent-main" aria-live="polite">0.0</span>
+            <span class="counter-unit">% 已走过</span>
+          </div>
+          <dl class="counter-metrics">
+            <div class="metric">
+              <dt>旅程</dt>
+              <dd><span id="horizon">—</span><small>年</small></dd>
+            </div>
+            <div class="metric">
+              <dt>此刻</dt>
+              <dd><span id="current-year">—</span><small>年</small></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="ruler-wrap" id="ruler-wrap">
+          <div class="ruler-scroll">
+            <svg id="ruler" viewBox="0 0 1200 112" role="img" aria-label="人生三万天刻度尺，已完成部分以铜金色标出"></svg>
+          </div>
+          <div class="ruler-legend">
+            <span><i class="dot dot-now" aria-hidden="true"></i>今天</span>
+            <span><i class="dot dot-event" aria-hidden="true"></i>重要日子</span>
+            <span class="legend-hint">横向拖动可查看全部年份</span>
+          </div>
+        </div>
+
+        <div class="hero-foot">
+          <p>30,000 天 <span class="sep" aria-hidden="true">·</span> 终点约在 <span id="end-year">—</span> 年</p>
+          <a class="scroll-cue" href="#timeline">
+            <span>年份与事件</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M7 2v9m0 0L3.5 7.5M7 11l3.5-3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline-section" id="timeline" aria-labelledby="timeline-title">
+      <div class="section-head">
+        <span class="section-index">01</span>
+        <div>
+          <h2 id="timeline-title">年份与事件</h2>
+          <p>一年只记几件真正重要的事。点击刻度尺上的圆点，可直接跳到那一年。</p>
+        </div>
+      </div>
+      <div class="timeline" id="timeline-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="quote">把有限的每一天，过成值得记录的一天。</p>
+    <div class="footer-meta">
+      <span id="signature">Jack Ge · 济南</span>
+      <span id="icp"></span>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+  <script src="data/site.js"></script>
+  <script src="data/events.js"></script>
+  <script src="assets/main.js" defer></script>
+</body>
+</html>
