@@ -13,14 +13,6 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  function parseDate(str) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || '').trim());
-    if (!m) return null;
-    const d = new Date(+m[1], +m[2] - 1, +m[3]);
-    if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return null;
-    return d;
-  }
-
   function yearFraction(d) {
     const y = d.getFullYear();
     const start = new Date(y, 0, 1);
@@ -35,8 +27,9 @@
   }
 
   const now = new Date();
+  const nowFrac = yearFraction(now);
   const ratio = Number.isFinite(BIRTH_YEAR)
-    ? clamp((yearFraction(now) - BIRTH_YEAR) / HORIZON, 0, 1) : 0;
+    ? clamp((nowFrac - BIRTH_YEAR) / HORIZON, 0, 1) : 0;
   const percent = (ratio * 100).toFixed(1);
 
   $('birth-year').textContent = Number.isFinite(BIRTH_YEAR) ? BIRTH_YEAR : '—';
@@ -62,17 +55,46 @@
     requestAnimationFrame(tick);
   }
 
-  // 事件按日期规整（仅公开日期，不推算个人天数）
+  // 事件按年月规整：只记年份与可选月份，不存具体日期，不推算个人天数
+  // 只有年份的事件默认落在当年 1 月，但 hasMonth=false，页面不显示「1 月」
   const items = EVENTS.map(e => {
-    const d = parseDate(e.date);
-    return d ? {
-      date: e.date,
-      year: d.getFullYear(),
-      yr: yearFraction(d),
-      title: e.title || '',
-      note: e.note || ''
-    } : null;
-  }).filter(Boolean).sort((a, b) => a.date.localeCompare(b.date));
+    const y = Number(e.year);
+    if (!Number.isInteger(y)) return null;
+    const rawMonth = Number(e.month);
+    const hasMonth = Number.isInteger(rawMonth) && rawMonth >= 1 && rawMonth <= 12;
+    const month = hasMonth ? rawMonth : 1;
+    return {
+      year: y,
+      month,
+      hasMonth,
+      when: hasMonth ? `${y} 年 ${month} 月` : `${y} 年`,
+      yr: y + (month - 0.5) / 12,
+      cellIndex: (y - BIRTH_YEAR) * 12 + (month - 1),
+      text: e.text || e.title || '',
+      kind: e.kind === 'place' ? 'place' : 'life'
+    };
+  }).filter(Boolean).sort((a, b) => a.year - b.year || a.month - b.month || (a.kind === 'life' ? -1 : 1));
+
+  // 刻度尺按年份聚合，月格按月份聚合
+  const groupedByYear = new Map();
+  const cellEvents = new Map();
+  for (const ev of items) {
+    if (!groupedByYear.has(ev.year)) groupedByYear.set(ev.year, []);
+    groupedByYear.get(ev.year).push(ev);
+    if (ev.cellIndex >= 0 && !cellEvents.has(ev.cellIndex)) cellEvents.set(ev.cellIndex, []);
+    if (ev.cellIndex >= 0) cellEvents.get(ev.cellIndex).push(ev);
+  }
+  const markers = [...groupedByYear.entries()].map(([year, evs]) => ({
+    year,
+    yr: year + 0.5,
+    evs,
+    kind: evs.some(e => e.kind === 'life') ? 'life' : 'place'
+  }));
+  const markerTip = m => `<b>${m.year} 年</b><small>${m.evs.map(e => escapeHtml(e.text)).join(' · ')}</small>`;
+  const cellTip = evs => {
+    const head = evs[0].hasMonth ? `${evs[0].year} 年 ${evs[0].month} 月` : `${evs[0].year} 年`;
+    return `<b>${head}</b><small>${evs.map(e => escapeHtml(e.text)).join(' · ')}</small>`;
+  };
 
   /* ---------------- SVG 刻度尺（按年映射） ---------------- */
   const svg = $('ruler');
@@ -82,7 +104,7 @@
 
   svg.appendChild(svgEl('line', { x1: PAD, y1: Y, x2: W - PAD, y2: Y, class: 'ruler-track' }));
 
-  const progressLen = Number.isFinite(BIRTH_YEAR) ? Math.max(0, xOfYear(yearFraction(now)) - PAD) : 0;
+  const progressLen = Number.isFinite(BIRTH_YEAR) ? Math.max(0, xOfYear(nowFrac) - PAD) : 0;
   const progress = svgEl('line', {
     x1: PAD, y1: Y, x2: PAD + progressLen, y2: Y,
     class: 'ruler-progress',
@@ -110,7 +132,7 @@
     startLabel.textContent = BIRTH_YEAR;
     svg.appendChild(startLabel);
 
-    const nx = xOfYear(yearFraction(now));
+    const nx = xOfYear(nowFrac);
     svg.appendChild(svgEl('line', { x1: nx, y1: 20, x2: nx, y2: Y + 16, class: 'ruler-now-line' }));
     svg.appendChild(svgEl('circle', { cx: nx, cy: Y, r: 10, class: 'ruler-now-halo' }));
     svg.appendChild(svgEl('circle', { cx: nx, cy: Y, r: 4, class: 'ruler-now-dot' }));
@@ -118,7 +140,7 @@
 
   const tooltip = $('tooltip');
   function placeTip(x, y) {
-    const half = tooltip.offsetWidth / 2;
+    const half = Math.min(tooltip.offsetWidth / 2, window.innerWidth / 2 - 12);
     tooltip.style.left = Math.max(half + 12, Math.min(window.innerWidth - half - 12, x)) + 'px';
     tooltip.style.top = Math.max(56, y) + 'px';
   }
@@ -129,14 +151,18 @@
   }
   function hideTooltip() { tooltip.hidden = true; }
 
-  for (const ev of items) {
-    if (!Number.isFinite(BIRTH_YEAR) || ev.yr < BIRTH_YEAR || ev.yr > BIRTH_YEAR + HORIZON) continue;
-    const cx = xOfYear(ev.yr);
-    const dot = svgEl('circle', { cx, cy: Y, r: 4.5, class: 'ruler-event', tabindex: '0',
-      'aria-label': `${ev.date}，${ev.title}` });
-    const tip = () => `<b>${escapeHtml(ev.title)}</b><small>${ev.date}</small>`;
+  for (const m of markers) {
+    if (!Number.isFinite(BIRTH_YEAR) || m.yr < BIRTH_YEAR || m.yr > BIRTH_YEAR + HORIZON) continue;
+    const cx = xOfYear(m.yr);
+    const dot = svgEl('circle', {
+      cx, cy: Y, r: m.kind === 'place' ? 3.2 : 4.5,
+      class: m.kind === 'place' ? 'ruler-event is-place' : 'ruler-event',
+      tabindex: '0',
+      'aria-label': `${m.year} 年，${m.evs.map(e => e.text).join('；')}`
+    });
+    const tip = () => markerTip(m);
     const goto = () => {
-      const target = $('year-' + ev.year);
+      const target = $('year-' + m.year);
       if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     };
     dot.addEventListener('mouseenter', e => showTooltip(tip(), e.clientX, e.clientY));
@@ -158,6 +184,112 @@
     progress.setAttribute('stroke-dashoffset', '0');
   }
 
+  /* ---------------- 人生全貌：每格 1 个月，12 格/行 = 1 年，多栏并排 ---------------- */
+  const COLS = 12, ROWS = 83;
+  const CELLS = COLS * ROWS;
+  const ACTIVE_CELLS = Math.min(CELLS, Math.round(TOTAL / (365.2425 / 12))); // 30,000 / 30.44 ≈ 986 个月
+  const nowCell = Number.isFinite(BIRTH_YEAR)
+    ? clamp(Math.round((nowFrac - BIRTH_YEAR) * 12), 0, ACTIVE_CELLS - 1) : -1;
+  $('matrix-rows').textContent = String(ROWS);
+
+  const gotoYear = y => {
+    const target = $('year-' + y);
+    if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  function bindTip(cell, html, goto) {
+    const show = (x, y) => showTooltip(html, x, y);
+    cell.addEventListener('mouseenter', e => show(e.clientX, e.clientY));
+    cell.addEventListener('mousemove', e => { if (!tooltip.hidden) placeTip(e.clientX, e.clientY); });
+    cell.addEventListener('mouseleave', hideTooltip);
+    cell.addEventListener('focus', () => {
+      const r = cell.getBoundingClientRect();
+      show(r.left + r.width / 2, r.top);
+    });
+    cell.addEventListener('blur', hideTooltip);
+    if (goto) {
+      cell.addEventListener('click', goto);
+      cell.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goto(); }
+      });
+    }
+  }
+
+  function renderMatrix() {
+    const panels = window.innerWidth >= 960 ? 3 : 2;
+    const rowsPerPanel = Math.ceil(ROWS / panels);
+    const root = $('matrix');
+    root.replaceChildren();
+    root.style.setProperty('--panels', String(panels));
+
+    for (let p = 0; p < panels; p++) {
+      const startCell = p * rowsPerPanel * COLS;
+      if (startCell >= CELLS) break;
+      const rows = Math.min(rowsPerPanel, Math.ceil((CELLS - startCell) / COLS));
+      const panel = document.createElement('div');
+      panel.className = 'matrix-panel';
+
+      const label = document.createElement('div');
+      label.className = 'panel-label';
+      const y0 = BIRTH_YEAR + Math.floor(startCell / COLS);
+      const y1 = BIRTH_YEAR + Math.floor((startCell + rows * COLS - 1) / COLS);
+      label.textContent = `${y0} — ${y1}`;
+      panel.appendChild(label);
+
+      const grid = document.createElement('div');
+      grid.className = 'panel-grid';
+      const frag = document.createDocumentFragment();
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const i = startCell + r * COLS + c;
+          const cell = document.createElement('div');
+          cell.className = 'month-cell';
+          if (i >= ACTIVE_CELLS) {
+            cell.classList.add('is-blank');
+          } else {
+            cell.style.animationDelay = reduceMotion ? '0ms' : `${Math.min(r * 7 + p * 80, 560)}ms`;
+            const cellFrac = BIRTH_YEAR + i / COLS;
+            const cellYear = Math.floor(cellFrac);
+            if (Number.isFinite(BIRTH_YEAR) && cellFrac <= nowFrac) cell.classList.add('is-past');
+            const evs = cellEvents.get(i);
+
+            if (evs && evs.length) {
+              cell.classList.add('is-event');
+              if (evs.every(e => e.kind === 'place')) cell.classList.add('is-place');
+              if (i === nowCell) cell.classList.add('is-now');
+              cell.tabIndex = 0;
+              cell.setAttribute('aria-label', `${evs[0].when}，${evs.map(e => e.text).join('；')}`);
+              bindTip(cell, cellTip(evs), () => gotoYear(evs[0].year));
+            } else if (i === nowCell) {
+              cell.classList.add('is-now');
+              cell.tabIndex = 0;
+              cell.setAttribute('aria-label', `此刻，约 ${cellYear} 年`);
+              bindTip(cell, `<b>此刻</b><small>约 ${cellYear} 年</small>`, null);
+            } else {
+              cell.title = `约 ${cellYear} 年`;
+            }
+          }
+          frag.appendChild(cell);
+        }
+      }
+      grid.appendChild(frag);
+      panel.appendChild(grid);
+      root.appendChild(panel);
+    }
+  }
+
+  renderMatrix();
+  let lastPanels = window.innerWidth >= 960 ? 3 : 2;
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const next = window.innerWidth >= 960 ? 3 : 2;
+      if (next !== lastPanels) { lastPanels = next; renderMatrix(); }
+    }, 150);
+  });
+
   /* ---------------- 年份时间轴 ---------------- */
   const list = $('timeline-list');
   const currentYear = now.getFullYear();
@@ -170,7 +302,7 @@
   if (groups.size === 0) {
     const empty = document.createElement('p');
     empty.style.color = 'var(--muted)';
-    empty.textContent = '还没有事件。编辑 data/events.js，写下第一件值得记住的事。';
+    empty.textContent = '还没有事件。编辑 data/events.js，按年写下愿意公开的事。';
     list.appendChild(empty);
   }
 
@@ -192,20 +324,17 @@
     ul.className = 'event-list';
     for (const ev of evs) {
       const li = document.createElement('li');
-      li.className = 'event-item';
+      li.className = ev.kind === 'place' ? 'event-item is-place' : 'event-item';
+      if (ev.hasMonth) {
+        const m = document.createElement('span');
+        m.className = 'event-month';
+        m.textContent = `${ev.month} 月`;
+        li.appendChild(m);
+      }
       const title = document.createElement('span');
       title.className = 'event-title';
-      title.textContent = ev.title;
-      const date = document.createElement('span');
-      date.className = 'event-day';
-      date.textContent = ev.date;
-      li.append(title, date);
-      if (ev.note) {
-        const note = document.createElement('p');
-        note.className = 'event-note';
-        note.textContent = ev.note;
-        li.appendChild(note);
-      }
+      title.textContent = ev.text;
+      li.appendChild(title);
       ul.appendChild(li);
     }
     sec.append(col, ul);

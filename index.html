@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
   <title>三万天 · Jack Ge</title>
-  <meta name="description" content="以人生三万天为轴，记录走过的日子与重要的事。">
+  <meta name="description" content="以人生三万天为轴，按年记下愿意公开的事。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23B88746' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23B88746'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -44,15 +44,16 @@
           </div>
           <div class="ruler-legend">
             <span><i class="dot dot-now" aria-hidden="true"></i>今天</span>
-            <span><i class="dot dot-event" aria-hidden="true"></i>重要日子</span>
+            <span><i class="dot dot-event" aria-hidden="true"></i>人生节点</span>
+            <span><i class="dot dot-place" aria-hidden="true"></i>到过的地方</span>
             <span class="legend-hint">横向拖动可查看全部年份</span>
           </div>
         </div>
 
         <div class="hero-foot">
           <p>30,000 天 <span class="sep" aria-hidden="true">·</span> 终点约在 <span id="end-year">—</span> 年</p>
-          <a class="scroll-cue" href="#timeline">
-            <span>年份与事件</span>
+          <a class="scroll-cue" href="#overview">
+            <span>人生全貌</span>
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M7 2v9m0 0L3.5 7.5M7 11l3.5-3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -61,12 +62,33 @@
       </div>
     </section>
 
-    <section class="timeline-section" id="timeline" aria-labelledby="timeline-title">
+    <section class="overview-section" id="overview" aria-labelledby="overview-title">
       <div class="section-head">
         <span class="section-index">01</span>
         <div>
+          <h2 id="overview-title">人生全貌 <span class="head-sub">· 每格 1 个月</span></h2>
+          <p>12 格 / 行 = 1 年 <span class="sep" aria-hidden="true">·</span> 共 <span id="matrix-rows">83</span> 年。格子被一格一格填满，就是一生。</p>
+        </div>
+      </div>
+      <div class="overview-inner">
+        <div class="matrix" id="matrix" role="img" aria-label="人生月格图：每一格代表一个月，实心表示已走过"></div>
+        <div class="matrix-legend">
+          <span><i class="swatch swatch-past" aria-hidden="true"></i>已走过</span>
+          <span><i class="swatch swatch-now" aria-hidden="true"></i>此刻</span>
+          <span><i class="swatch swatch-event" aria-hidden="true"></i>人生节点</span>
+          <span><i class="swatch swatch-place" aria-hidden="true"></i>到过的地方</span>
+          <span><i class="swatch swatch-future" aria-hidden="true"></i>未来</span>
+          <span class="legend-hint">悬停或点击彩色格子查看详情</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline-section" id="timeline" aria-labelledby="timeline-title">
+      <div class="section-head">
+        <span class="section-index">02</span>
+        <div>
           <h2 id="timeline-title">年份与事件</h2>
-          <p>一年只记几件真正重要的事。点击刻度尺上的圆点，可直接跳到那一年。</p>
+          <p>按年月记下重要节点与到过的地方，不记具体日期。点击刻度尺或月格中的标记，可直接跳到那一年。</p>
         </div>
       </div>
       <div class="timeline" id="timeline-list"></div>
